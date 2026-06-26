@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PataViva — Clínica veterinária moderna e acolhedora. Consultas, vacinação, exames, cirurgias e banho e tosa com carinho de verdade pelo seu pet." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>PataViva · Clínica Veterinária</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            sand: {
+              50: '#fefaf6',
+              100: '#fdf3e9',
+              200: '#fae3cf',
+            },
+            coral: {
+              400: '#fb9d76',
+              500: '#f97f51',
+              600: '#ef6234',
+            },
+          },
+          boxShadow: {
+            soft: '0 18px 40px -18px rgba(15, 118, 110, 0.28)',
+            card: '0 22px 50px -24px rgba(17, 94, 89, 0.30)',
+          },
+          keyframes: {
+            'float-slow': {
+              '0%,100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            'fade-up': {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'float-slow': 'float-slow 6s ease-in-out infinite',
+            'fade-up': 'fade-up 0.7s ease-out both',
+          },
+        },
+      },
+    };
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    html { -webkit-font-smoothing: antialiased; }
+    body { font-feature-settings: "ss01"; }
+    .text-balance { text-wrap: balance; }
+    /* Reveal-on-scroll */
+    [x-cloak] { display: none !important; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    /* Custom marquee for trust strip */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee { animation: marquee 28s linear infinite; }
+    /* Hide scrollbar on testimonial track */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+      .marquee, .animate-float-slow { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-sand-50 text-brand-900 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Skip link (accessibility) -->
+  <a href="#hero" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:rounded-full focus:bg-brand-700 focus:px-5 focus:py-2 focus:text-white">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header
+    x-data="{ open: false, scrolled: false }"
+    @scroll.window="scrolled = window.scrollY > 24"
+    :class="scrolled ? 'bg-white/85 shadow-soft backdrop-blur-xl' : 'bg-transparent'"
+    class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+  >
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Navegação principal">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 font-display text-2xl font-600 text-brand-800">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-600 text-white shadow-soft">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 13.8c-2.4 0-4.4 1.7-4.4 3.8 0 1.4 1.1 2.4 2.6 2.4.7 0 1.2-.2 1.8-.4.6.2 1.1.4 1.8.4 1.5 0 2.6-1 2.6-2.4 0-2.1-2-3.8-4.4-3.8Z"/>
+            <ellipse cx="6.6" cy="11" rx="1.7" ry="2.1"/>
+            <ellipse cx="17.4" cy="11" rx="1.7" ry="2.1"/>
+            <ellipse cx="9.4" cy="6.9" rx="1.5" ry="2"/>
+            <ellipse cx="14.6" cy="6.9" rx="1.5" ry="2"/>
+          </svg>
+        </span>
+        <span>Pata<span class="text-brand-500">Viva</span></span>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden items-center gap-8 text-sm font-600 text-brand-800 lg:flex">
+        <li><a href="#servicos" class="transition hover:text-brand-500">Serviços</a></li>
+        <li><a href="#sobre" class="transition hover:text-brand-500">Sobre</a></li>
+        <li><a href="#equipe" class="transition hover:text-brand-500">Equipe</a></li>
+        <li><a href="#galeria" class="transition hover:text-brand-500">Galeria</a></li>
+        <li><a href="#depoimentos" class="transition hover:text-brand-500">Depoimentos</a></li>
+        <li><a href="#contato" class="transition hover:text-brand-500">Contato</a></li>
+      </ul>
+
+      <div class="hidden lg:block">
+        <a href="#contato" class="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-700 text-white shadow-soft transition hover:bg-brand-700 hover:shadow-card">
+          Agendar Consulta
+          <svg class="h-4 w-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button @click="open = !open" :aria-expanded="open" aria-label="Abrir menu" class="grid h-11 w-11 place-items-center rounded-xl bg-white/70 text-brand-800 shadow-soft lg:hidden">
+        <svg x-show="!open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="open" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div
+      x-show="open" x-cloak
+      x-transition:enter="transition ease-out duration-300"
+      x-transition:enter-start="opacity-0 -translate-y-4"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-200"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-4"
+      class="mx-5 mb-4 rounded-3xl bg-white/95 p-5 shadow-card backdrop-blur-xl lg:hidden"
+    >
+      <ul class="flex flex-col gap-1 text-base font-600 text-brand-800" @click="open = false">
+        <li><a href="#servicos" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Serviços</a></li>
+        <li><a href="#sobre" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Sobre</a></li>
+        <li><a href="#equipe" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Equipe</a></li>
+        <li><a href="#galeria" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Galeria</a></li>
+        <li><a href="#depoimentos" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Depoimentos</a></li>
+        <li><a href="#contato" class="block rounded-xl px-4 py-3 transition hover:bg-brand-50">Contato</a></li>
+      </ul>
+      <a href="#contato" @click="open = false" class="mt-3 block rounded-full bg-brand-600 px-6 py-3.5 text-center text-sm font-700 text-white shadow-soft">Agendar Consulta</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
+      <!-- decorative blobs -->
+      <div class="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-brand-200/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-coral-400/20 blur-3xl"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
+        <!-- copy -->
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-600 text-brand-700 shadow-soft">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+            </span>
+            Atendimento humanizado todos os dias
+          </span>
+
+          <h1 class="mt-6 font-display text-5xl font-600 leading-[1.05] text-brand-900 text-balance sm:text-6xl lg:text-7xl">
+            Mais do que uma clínica, um <span class="text-brand-500">lar</span> para o seu pet
+          </h1>
+
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-brand-800/70">
+            Cuidado completo com carinho de verdade. Estrutura moderna, equipe especializada e o conforto que o seu melhor amigo merece.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#contato" class="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-base font-700 text-white shadow-card transition hover:bg-brand-700 hover:-translate-y-0.5">
+              Agendar Consulta
+              <svg class="h-5 w-5 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#servicos" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-base font-700 text-brand-800 shadow-soft transition hover:-translate-y-0.5">
+              Nossos serviços
+            </a>
+          </div>
+
+          <!-- mini stats -->
+          <dl class="mt-12 grid max-w-md grid-cols-3 gap-6">
+            <div>
+              <dt class="font-display text-3xl font-600 text-brand-600">12+</dt>
+              <dd class="mt-1 text-sm text-brand-800/60">Anos cuidando</dd>
+            </div>
+            <div>
+              <dt class="font-display text-3xl font-600 text-brand-600">8k+</dt>
+              <dd class="mt-1 text-sm text-brand-800/60">Pets felizes</dd>
+            </div>
+            <div>
+              <dt class="font-display text-3xl font-600 text-brand-600">24h</dt>
+              <dd class="mt-1 text-sm text-brand-800/60">Emergência</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- hero image composition -->
+        <div class="relative z-10">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <div class="absolute -inset-4 -rotate-3 rounded-[2.8rem] bg-gradient-to-br from-brand-300/40 to-coral-400/30"></div>
+            <img
+              src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80"
+              alt="Mulher abraçando um cachorro com carinho"
+              loading="eager"
+              class="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-card"
+            />
+            <!-- floating card: rating -->
+            <div class="absolute -left-6 top-10 hidden animate-float-slow rounded-2xl bg-white/95 p-4 shadow-card backdrop-blur sm:flex sm:items-center sm:gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-coral-500/15 text-coral-600">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+              </div>
+              <div>
+                <p class="font-700 text-brand-900 leading-none">4,9 / 5,0</p>
+                <p class="mt-1 text-xs text-brand-800/60">+1.200 avaliações</p>
+              </div>
+            </div>
+            <!-- floating card: vet -->
+            <div class="absolute -bottom-6 -right-4 hidden animate-float-slow rounded-2xl bg-brand-700 p-4 text-white shadow-card [animation-delay:-3s] sm:flex sm:items-center sm:gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-xl bg-white/15">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6m0 0a5 5 0 0 0 5 5h0a5 5 0 0 1-5 5 5 5 0 0 1-5-5h0a5 5 0 0 0 5-5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p class="font-700 leading-none">Equipe 100%</p>
+                <p class="mt-1 text-xs text-white/70">especializada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST MARQUEE ============ -->
+    <section aria-label="Diferenciais" class="border-y border-brand-100 bg-white py-5">
+      <div class="relative overflow-hidden">
+        <div class="marquee flex w-max gap-12 whitespace-nowrap text-brand-700/80">
+          <template x-for="i in 2">
+            <div class="flex items-center gap-12">
+              <span class="flex items-center gap-2.5 text-base font-600"><svg class="h-5 w-5 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Emergência 24 horas</span>
+              <span class="flex items-center gap-2.5 text-base font-600"><svg class="h-5 w-5 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Laboratório próprio</span>
+              <span class="flex items-center gap-2.5 text-base font-600"><svg class="h-5 w-5 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Internação humanizada</span>
+              <span class="flex items-center gap-2.5 text-base font-600"><svg class="h-5 w-5 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Centro cirúrgico completo</span>
+              <span class="flex items-center gap-2.5 text-base font-600"><svg class="h-5 w-5 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Especialistas em cães e gatos</span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section id="servicos" class="py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Serviços</span>
+          <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Tudo que o seu pet precisa, em um só lugar</h2>
+          <p class="mt-4 text-lg text-brand-800/60">Do check-up de rotina à cirurgia mais delicada, com a mesma dedicação.</p>
+        </div>
+
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 (large, with image) -->
+          <article class="reveal group relative overflow-hidden rounded-3xl shadow-card sm:col-span-2 lg:row-span-2">
+            <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1100&q=80" alt="Veterinária examinando um cão durante consulta" loading="lazy" class="h-72 w-full object-cover transition duration-700 group-hover:scale-105 lg:h-full lg:min-h-[26rem]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-brand-900/20 to-transparent"></div>
+            <div class="absolute bottom-0 p-8 text-white">
+              <span class="inline-grid h-12 w-12 place-items-center rounded-2xl bg-white/15 backdrop-blur">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v3.6a4 4 0 0 1-1.2 2.8L4 14a3 3 0 0 0 4.2 4.3l5.6-5.7A4 4 0 0 1 16.5 11H20"/><circle cx="18" cy="6" r="3"/></svg>
+              </span>
+              <h3 class="mt-4 font-display text-3xl font-600">Consultas & Especialidades</h3>
+              <p class="mt-2 max-w-md text-white/80">Cardiologia, dermatologia, ortopedia, oncologia e muito mais — diagnóstico preciso com tecnologia de ponta.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="reveal group rounded-3xl border border-brand-100 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+            <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4-9 9-4 1 1-4 8-8Z"/><path d="m14.5 5.5 4 4"/><path d="M9 13.5 4 18.5 5.5 20 10.5 15"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-600 text-brand-900">Vacinação</h3>
+            <p class="mt-2 text-brand-800/60">Protocolo completo e atualizado para proteger seu pet em todas as fases da vida.</p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="reveal group rounded-3xl border border-brand-100 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+            <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-coral-500/10 text-coral-600 transition group-hover:bg-coral-500 group-hover:text-white">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4l-5 9a4 4 0 0 0 3.5 6h9A4 4 0 0 0 20 16l-5-9V3"/><path d="M7 3h10"/><path d="M7.5 12h9"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-600 text-brand-900">Exames & Imagem</h3>
+            <p class="mt-2 text-brand-800/60">Laboratório próprio, raio-x, ultrassom e resultados rápidos no mesmo lugar.</p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="reveal group rounded-3xl border border-brand-100 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+            <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 7H9L8 2Z"/><path d="M12 9v6"/><path d="M9 15h6l1.5 5a2 2 0 0 1-2 2.5h-5A2 2 0 0 1 7.5 20L9 15Z"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-600 text-brand-900">Cirurgias</h3>
+            <p class="mt-2 text-brand-800/60">Centro cirúrgico equipado e monitoramento atento na recuperação do seu pet.</p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="reveal group rounded-3xl border border-brand-100 bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+            <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-coral-500/10 text-coral-600 transition group-hover:bg-coral-500 group-hover:text-white">
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2-5 5 0 1.5.5 2.5 1 3.5l-2 8h12l-2-8c.5-1 1-2 1-3.5 0-3-2-5-5-5Z"/><path d="M9.5 8h.01M14.5 8h.01"/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-2xl font-600 text-brand-900">Banho & Tosa</h3>
+            <p class="mt-2 text-brand-800/60">Estética e bem-estar com produtos delicados e profissionais carinhosos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE / GALERIA ESTILO ============ -->
+    <section id="sobre" class="relative overflow-hidden bg-white py-24 lg:py-28">
+      <div class="pointer-events-none absolute right-0 top-20 h-72 w-72 rounded-full bg-brand-100/60 blur-3xl"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
+        <!-- image collage -->
+        <div class="reveal relative grid grid-cols-2 gap-4">
+          <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80" alt="Cachorro feliz olhando para a câmera" loading="lazy" class="aspect-[3/4] w-full rounded-3xl object-cover shadow-card" />
+          <img src="https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?auto=format&fit=crop&w=600&q=80" alt="Gato sendo acariciado" loading="lazy" class="mt-10 aspect-[3/4] w-full rounded-3xl object-cover shadow-card" />
+          <div class="col-span-2 -mt-6 flex items-center gap-4 rounded-3xl bg-brand-700 p-5 text-white shadow-card">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80" alt="Veterinária sorrindo com um gato" loading="lazy" class="h-16 w-16 flex-none rounded-2xl object-cover" />
+            <p class="text-sm leading-snug text-white/85"><span class="font-700 text-white">Ambiente acolhedor</span> pensado nos mínimos detalhes para o conforto de cães, gatos e suas famílias.</p>
+          </div>
+        </div>
+
+        <!-- text -->
+        <div class="reveal">
+          <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Sobre a PataViva</span>
+          <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Um porto seguro, feito com amor por quem ama pets</h2>
+          <p class="mt-5 text-lg leading-relaxed text-brand-800/70">
+            Unimos estrutura de ponta e atendimento humano. Aqui, cada pet é tratado como único — porque sabemos o quanto ele é importante para você.
+          </p>
+
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <p class="text-brand-800/80"><span class="font-700 text-brand-900">Tecnologia moderna</span> a serviço de diagnósticos precisos e tratamentos eficazes.</p>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <p class="text-brand-800/80"><span class="font-700 text-brand-900">Equipe apaixonada</span> por animais, sempre pronta para acolher e orientar.</p>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <p class="text-brand-800/80"><span class="font-700 text-brand-900">Tradição & confiança</span> construídas ao longo de mais de uma década.</p>
+            </li>
+          </ul>
+
+          <a href="#equipe" class="mt-9 inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-base font-700 text-white shadow-soft transition hover:bg-brand-700 hover:-translate-y-0.5">
+            Conheça nossa equipe
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POR QUE NOS ESCOLHER ============ -->
+    <section id="diferenciais" class="py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Por que confiar em nós</span>
+          <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Cuidado que você sente em cada detalhe</h2>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal rounded-3xl bg-white p-8 text-center shadow-soft transition hover:-translate-y-1.5 hover:shadow-card">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-600 text-brand-900">Estrutura completa</h3>
+            <p class="mt-2 text-sm text-brand-800/60">Ambiente moderno, confortável e equipado para qualquer necessidade.</p>
+          </div>
+          <div class="reveal rounded-3xl bg-white p-8 text-center shadow-soft transition hover:-translate-y-1.5 hover:shadow-card">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-coral-500/10 text-coral-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-600 text-brand-900">Time especializado</h3>
+            <p class="mt-2 text-sm text-brand-800/60">Profissionais capacitados e com experiência em cada área.</p>
+          </div>
+          <div class="reveal rounded-3xl bg-white p-8 text-center shadow-soft transition hover:-translate-y-1.5 hover:shadow-card">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A4.5 4.5 0 0 0 12 5.5 4.5 4.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7 7-7Z"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-600 text-brand-900">Cuidado humanizado</h3>
+            <p class="mt-2 text-sm text-brand-800/60">Seu pet tratado com carinho, respeito e muita atenção.</p>
+          </div>
+          <div class="reveal rounded-3xl bg-white p-8 text-center shadow-soft transition hover:-translate-y-1.5 hover:shadow-card">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-coral-500/10 text-coral-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3 class="mt-5 font-display text-xl font-600 text-brand-900">Emergência 24h</h3>
+            <p class="mt-2 text-sm text-brand-800/60">Estamos sempre prontos quando seu pet mais precisa de você.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPE ============ -->
+    <section id="equipe" class="bg-white py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal flex flex-col items-end justify-between gap-6 sm:flex-row sm:items-end">
+          <div class="max-w-xl">
+            <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Nossa equipe</span>
+            <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Pessoas que amam o que fazem</h2>
+          </div>
+          <p class="max-w-sm text-brand-800/60">Profissionais dedicados que tratam cada animal como se fosse seu.</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- member -->
+          <article class="reveal group">
+            <div class="relative overflow-hidden rounded-3xl shadow-soft">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dra. Helena Costa, veterinária" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur transition group-hover:bg-white">
+                <p class="font-700 text-brand-900">Dra. Helena Costa</p>
+                <p class="text-sm text-brand-500">Clínica geral & felinos</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal group">
+            <div class="relative overflow-hidden rounded-3xl shadow-soft">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Rafael Lima, veterinário" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur transition group-hover:bg-white">
+                <p class="font-700 text-brand-900">Dr. Rafael Lima</p>
+                <p class="text-sm text-brand-500">Cirurgia & ortopedia</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal group">
+            <div class="relative overflow-hidden rounded-3xl shadow-soft">
+              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Dra. Marina Alves, veterinária" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur transition group-hover:bg-white">
+                <p class="font-700 text-brand-900">Dra. Marina Alves</p>
+                <p class="text-sm text-brand-500">Dermatologia</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal group">
+            <div class="relative overflow-hidden rounded-3xl shadow-soft">
+              <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80" alt="Dr. Bruno Tavares, veterinário" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-white/90 px-4 py-3 backdrop-blur transition group-hover:bg-white">
+                <p class="font-700 text-brand-900">Dr. Bruno Tavares</p>
+                <p class="text-sm text-brand-500">Cardiologia</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <section id="galeria" class="py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Galeria</span>
+          <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Momentos de cuidado e carinho</h2>
+        </div>
+
+        <!-- masonry-style grid -->
+        <div class="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80" alt="Cão sendo examinado pela veterinária" loading="lazy" class="reveal h-full w-full rounded-3xl object-cover shadow-soft row-span-2 aspect-[3/4] transition duration-500 hover:brightness-105" />
+          <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80" alt="Cachorro sorridente" loading="lazy" class="reveal h-48 w-full rounded-3xl object-cover shadow-soft transition duration-500 hover:brightness-105" />
+          <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&w=600&q=80" alt="Gato laranja deitado" loading="lazy" class="reveal h-48 w-full rounded-3xl object-cover shadow-soft transition duration-500 hover:brightness-105" />
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="Filhote de cachorro no colo" loading="lazy" class="reveal h-full w-full rounded-3xl object-cover shadow-soft row-span-2 aspect-[3/4] transition duration-500 hover:brightness-105" />
+          <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=600&q=80" alt="Cão de óculos relaxado" loading="lazy" class="reveal h-48 w-full rounded-3xl object-cover shadow-soft transition duration-500 hover:brightness-105" />
+          <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=600&q=80" alt="Gatinho fofo" loading="lazy" class="reveal h-48 w-full rounded-3xl object-cover shadow-soft transition duration-500 hover:brightness-105" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+    <section id="depoimentos" class="overflow-hidden bg-white py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Depoimentos</span>
+          <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Famílias que confiam na PataViva</h2>
+        </div>
+
+        <div
+          x-data="{
+            active: 0,
+            items: [
+              { name: 'Carla Mendes', pet: 'tutora da Lola', text: 'Atendimento impecável do começo ao fim. A equipe tratou minha cachorrinha com um carinho que emocionou. Recomendo de olhos fechados!' },
+              { name: 'Rafael Souza', pet: 'tutor do Thor', text: 'Estrutura incrível e profissionais super atenciosos. Explicaram cada etapa do tratamento com paciência. Saí tranquilo e seguro.' },
+              { name: 'Patrícia Lopes', pet: 'tutora da Mel', text: 'Levei minha gata para uma cirurgia e fui muito bem acolhida. Ambiente limpo, equipe humana e resultado perfeito. Gratidão!' },
+              { name: 'Bruno Carvalho', pet: 'tutor do Pingo', text: 'Emergência às 2h da manhã e fui atendido na hora. Salvaram o meu pet. Não tenho palavras para agradecer esse cuidado.' }
+            ]
+          }"
+          class="mt-14"
+        >
+          <div class="relative mx-auto max-w-3xl rounded-[2.5rem] bg-gradient-to-br from-brand-50 to-sand-100 p-8 shadow-card sm:p-12">
+            <svg class="h-12 w-12 text-brand-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 7C6.5 7 4 9.5 4 12.5S6.5 18 9.5 18c.3 0 .6 0 .9-.1-.6 1.3-1.9 2.3-3.6 2.6-.4.1-.6.5-.5.9.1.4.5.6.9.5 3.5-.7 5.8-3.4 5.8-7.4V12c0-2.8-1.3-5-3.5-5Zm9 0c-3 0-5.5 2.5-5.5 5.5S15.5 18 18.5 18c.3 0 .6 0 .9-.1-.6 1.3-1.9 2.3-3.6 2.6-.4.1-.6.5-.5.9.1.4.5.6.9.5 3.5-.7 5.8-3.4 5.8-7.4V12c0-2.8-1.3-5-3.5-5Z"/></svg>
+
+            <template x-for="(item, i) in items" :key="i">
+              <div x-show="active === i" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+                <p class="mt-4 font-display text-2xl font-500 leading-snug text-brand-900 sm:text-3xl" x-text="item.text"></p>
+                <div class="mt-6 flex items-center gap-3">
+                  <div class="flex text-coral-500" aria-label="5 estrelas">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.3 6.2 20.5l1.1-6.5-4.7-4.6 6.5-1L12 2.5l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-700 text-brand-900" x-text="item.name"></p>
+                    <p class="text-sm text-brand-800/60" x-text="item.pet"></p>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- controls -->
+            <div class="mt-8 flex items-center gap-2">
+              <template x-for="(item, i) in items" :key="i">
+                <button @click="active = i" :aria-label="'Depoimento ' + (i + 1)" :class="active === i ? 'w-8 bg-brand-600' : 'w-2.5 bg-brand-300 hover:bg-brand-400'" class="h-2.5 rounded-full transition-all"></button>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="py-12 lg:py-16">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-brand-700 px-8 py-14 shadow-card sm:px-14 lg:py-20">
+          <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1000&q=80" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-20" />
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-800 via-brand-700/90 to-brand-700/40"></div>
+          <div class="relative z-10 max-w-2xl">
+            <h2 class="font-display text-4xl font-600 text-white text-balance sm:text-5xl">Seu pet merece o melhor cuidado. Vamos começar?</h2>
+            <p class="mt-4 text-lg text-white/80">Agende uma consulta hoje mesmo e sinta a diferença de um atendimento feito com amor.</p>
+            <div class="mt-9 flex flex-wrap gap-4">
+              <a href="#contato" class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-base font-700 text-brand-800 shadow-soft transition hover:-translate-y-0.5">
+                Agendar Consulta
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-coral-500 px-7 py-4 text-base font-700 text-white shadow-soft transition hover:bg-coral-600 hover:-translate-y-0.5">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.7.9.8 1.7 1 2 1.2.2.1.4.1.5-.1l.6-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section id="contato" class="py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2">
+          <!-- info -->
+          <div class="reveal">
+            <span class="text-sm font-700 uppercase tracking-[0.2em] text-brand-500">Contato</span>
+            <h2 class="mt-3 font-display text-4xl font-600 text-brand-900 text-balance sm:text-5xl">Pertinho de você, sempre</h2>
+            <p class="mt-4 text-lg text-brand-800/60">Venha nos visitar ou fale conosco. Será um prazer cuidar do seu pet.</p>
+
+            <div class="mt-10 space-y-5">
+              <div class="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-soft">
+                <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div>
+                  <p class="font-700 text-brand-900">Endereço</p>
+                  <p class="text-brand-800/70">Av. dos Bichos Felizes, 1234 — Centro, São Paulo · SP</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-soft">
+                <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+                <div>
+                  <p class="font-700 text-brand-900">Telefone & WhatsApp</p>
+                  <p class="text-brand-800/70">(11) 4790-2833 · (11) 99999-9999</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-soft">
+                <span class="grid h-12 w-12 flex-none place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div>
+                  <p class="font-700 text-brand-900">Horário de atendimento</p>
+                  <p class="text-brand-800/70">Seg a Sex · 8h às 19h &nbsp;|&nbsp; Sáb · 8h às 14h</p>
+                  <p class="mt-1 text-sm font-600 text-coral-600">Emergência 24h, todos os dias</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- form -->
+          <div class="reveal rounded-[2rem] bg-white p-8 shadow-card sm:p-10" x-data="{ sent: false }">
+            <h3 class="font-display text-2xl font-600 text-brand-900">Agende uma consulta</h3>
+            <p class="mt-1 text-brand-800/60">Preencha os dados e retornaremos rapidinho.</p>
+
+            <form class="mt-7 space-y-4" @submit.prevent="sent = true">
+              <div>
+                <label for="nome" class="mb-1.5 block text-sm font-600 text-brand-800">Seu nome</label>
+                <input id="nome" name="nome" type="text" required placeholder="Como podemos te chamar?" class="w-full rounded-xl border border-brand-100 bg-sand-50 px-4 py-3 text-brand-900 outline-none transition placeholder:text-brand-800/40 focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="telefone" class="mb-1.5 block text-sm font-600 text-brand-800">Telefone</label>
+                  <input id="telefone" name="telefone" type="tel" required placeholder="(11) 99999-9999" class="w-full rounded-xl border border-brand-100 bg-sand-50 px-4 py-3 text-brand-900 outline-none transition placeholder:text-brand-800/40 focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
+                </div>
+                <div>
+                  <label for="pet" class="mb-1.5 block text-sm font-600 text-brand-800">Nome do pet</label>
+                  <input id="pet" name="pet" type="text" placeholder="Ex.: Rex" class="w-full rounded-xl border border-brand-100 bg-sand-50 px-4 py-3 text-brand-900 outline-none transition placeholder:text-brand-800/40 focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
+                </div>
+              </div>
+              <div>
+                <label for="mensagem" class="mb-1.5 block text-sm font-600 text-brand-800">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte um pouco sobre o que seu pet precisa..." class="w-full rounded-xl border border-brand-100 bg-sand-50 px-4 py-3 text-brand-900 outline-none transition placeholder:text-brand-800/40 focus:border-brand-400 focus:ring-4 focus:ring-brand-100"></textarea>
+              </div>
+              <button type="submit" class="w-full rounded-full bg-brand-600 px-6 py-4 text-base font-700 text-white shadow-soft transition hover:bg-brand-700 hover:-translate-y-0.5">
+                Enviar pedido de agendamento
+              </button>
+              <p x-show="sent" x-cloak x-transition class="rounded-xl bg-brand-50 px-4 py-3 text-center text-sm font-600 text-brand-700">
+                ✓ Recebemos seu pedido! Em breve entraremos em contato.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-brand-900 text-white">
+    <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-1">
+          <a href="#hero" class="flex items-center gap-2.5 font-display text-2xl font-600">
+            <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-white">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.8c-2.4 0-4.4 1.7-4.4 3.8 0 1.4 1.1 2.4 2.6 2.4.7 0 1.2-.2 1.8-.4.6.2 1.1.4 1.8.4 1.5 0 2.6-1 2.6-2.4 0-2.1-2-3.8-4.4-3.8Z"/><ellipse cx="6.6" cy="11" rx="1.7" ry="2.1"/><ellipse cx="17.4" cy="11" rx="1.7" ry="2.1"/><ellipse cx="9.4" cy="6.9" rx="1.5" ry="2"/><ellipse cx="14.6" cy="6.9" rx="1.5" ry="2"/></svg>
+            </span>
+            Pata<span class="text-brand-300">Viva</span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm text-white/60">Cuidado completo e carinho de verdade para cães e gatos. Seu pet em boas mãos.</p>
+        </div>
+
+        <div>
+          <p class="font-700 text-white">Navegação</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="#servicos" class="transition hover:text-brand-300">Serviços</a></li>
+            <li><a href="#sobre" class="transition hover:text-brand-300">Sobre</a></li>
+            <li><a href="#equipe" class="transition hover:text-brand-300">Equipe</a></li>
+            <li><a href="#galeria" class="transition hover:text-brand-300">Galeria</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-700 text-white">Serviços</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>Consultas</li>
+            <li>Vacinação</li>
+            <li>Exames & Imagem</li>
+            <li>Cirurgias</li>
+            <li>Banho & Tosa</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-700 text-white">Contato</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>Av. dos Bichos Felizes, 1234</li>
+            <li>São Paulo · SP</li>
+            <li>(11) 4790-2833</li>
+            <li>contato@pataviva.com.br</li>
+          </ul>
+          <div class="mt-5 flex gap-3">
+            <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 transition hover:bg-brand-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-xl bg-white/10 transition hover:bg-brand-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/50 sm:flex-row">
+        <p>© 2026 PataViva · Clínica Veterinária. Todos os direitos reservados.</p>
+        <p>Desenvolvido por <span class="font-600 text-brand-300">Single Temas</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING WHATSAPP ============ -->
+  <a
+    href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20PataViva."
+    target="_blank" rel="noopener"
+    aria-label="Conversar no WhatsApp"
+    class="group fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-[#25D366] px-4 py-4 text-white shadow-card transition hover:px-5 hover:-translate-y-0.5"
+  >
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-30"></span>
+    <svg class="relative h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.7.9.8 1.7 1 2 1.2.2.1.4.1.5-.1l.6-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.5.3.1.3.1.7-.1 1.3Z"/></svg>
+    <span class="relative hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-700 opacity-0 transition-all duration-300 group-hover:block group-hover:max-w-xs group-hover:opacity-100 sm:inline">Fale conosco</span>
+  </a>
+
+  <!-- ============ SCROLL REVEAL ============ -->
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
